@@ -1029,7 +1029,102 @@ document.getElementById("year").textContent =
 
 setLanguage("en");
 
-</script>
+
+/* DZIKSTAR CYBER ENGINE */
+
+(() => {
+  // Scroll progress
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  document.body.appendChild(progress);
+
+  function updateProgress() {
+    const max =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const percentage = max > 0
+      ? (window.scrollY / max) * 100
+      : 0;
+
+    progress.style.width = percentage + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress, {
+    passive: true
+  });
+
+  updateProgress();
+
+  // Ambient particles
+  const particleLayer = document.createElement("div");
+  particleLayer.className = "cyber-particles";
+  document.body.appendChild(particleLayer);
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!reducedMotion) {
+    for (let i = 0; i < 35; i++) {
+      const particle = document.createElement("span");
+
+      particle.className = "cyber-particle";
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.animationDuration =
+        (8 + Math.random() * 15) + "s";
+
+      particle.style.animationDelay =
+        (-Math.random() * 20) + "s";
+
+      particleLayer.appendChild(particle);
+    }
+  }
+
+  // Interactive project lighting
+  document.querySelectorAll(".project-card")
+    .forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        card.style.setProperty("--mouse-x", x + "px");
+        card.style.setProperty("--mouse-y", y + "px");
+      });
+    });
+
+  // Hero glow
+  const hero = document.querySelector(".hero");
+
+  if (hero && !reducedMotion) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+
+      hero.style.setProperty(
+        "--pointer-x",
+        ((event.clientX - rect.left) / rect.width * 100) + "%"
+      );
+
+      hero.style.setProperty(
+        "--pointer-y",
+        ((event.clientY - rect.top) / rect.height * 100) + "%"
+      );
+    });
+  }
+
+  console.log(
+    "%c DZIKSTAR.DEV ",
+    "background:#7c3aed;color:white;padding:10px;font-weight:bold;"
+  );
+
+  console.log("Cyber Experience initialized.");
+})();
+
+  
+
+/<script>
 
 </body>
 </html>
