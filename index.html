@@ -1,275 +1,1035 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090510">
-<meta name="description" content="Dzikstar Dev - Discord, Roblox e tecnologia.">
-<title>Dzikstar Dev | Beyond the Limits</title>
+<meta name="theme-color" content="#080711">
+
+<title>DZIKSTAR.DEV | Digital Developer</title>
+<meta name="description" content="DZIKSTAR.DEV — Independent digital developer exploring technology, Discord and Roblox development.">
+<meta name="author" content="DZIKSTAR">
+<meta property="og:title" content="DZIKSTAR.DEV | Beyond the Ordinary">
+<meta property="og:description" content="Technology. Creativity. Innovation.">
+<meta property="og:type" content="website">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
 :root {
-  --bg: #090510;
-  --panel: #170d25;
+  --bg: #080711;
+  --surface: #100d1b;
+  --surface2: #171226;
   --purple: #a855f7;
-  --pink: #e879f9;
-  --text: #f5eaff;
-  --muted: #b8a7c9;
+  --violet: #7c3aed;
+  --cyan: #67e8f9;
+  --white: #f8f5ff;
+  --muted: #a49bb5;
+  --border: rgba(168,85,247,.20);
+  --glow: rgba(168,85,247,.15);
+  --mono: 'Space Mono', monospace;
+  --font: 'Space Grotesk', sans-serif;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  overflow-x: hidden;
 }
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(9,5,16,.92);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid #552078;
-  padding:20px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.logo {
-  color:#e9c5ff;
-  font-size:21px;
-  font-weight:900;
-  text-shadow:0 0 16px var(--purple);
-}
-nav { display:flex; gap:20px; flex-wrap:wrap; }
-nav a {
-  color:#ddd;
-  text-decoration:none;
-  font-size:13px;
-  transition:.3s;
-}
-nav a:hover { color:var(--pink); }
-.hero {
-  min-height:82vh;
-  padding:90px 20px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
   background:
-    radial-gradient(ellipse at center,#46116c 0%,#190b29 40%,#090510 75%);
+    radial-gradient(ellipse at 80% 10%, #7c3aed16, transparent 40%),
+    radial-gradient(ellipse at 10% 60%, #a855f710, transparent 45%);
 }
-.tag {
-  color:var(--pink);
-  letter-spacing:4px;
-  font-size:11px;
-  margin-bottom:22px;
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--purple);
+  color: white;
+}
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.accent {
+  color: var(--purple);
+}
+
+.gradient {
+  background: linear-gradient(110deg, #c084fc, #818cf8, #67e8f9);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 78px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  background: rgba(8,7,17,.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-btn, .menu-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 130px 0 90px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(168,85,247,.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168,85,247,.2) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.hero-orb {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: #7c3aed;
+  filter: blur(170px);
+  opacity: .16;
+  right: -100px;
+  top: 20%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #4ade80;
+}
+
 .hero h1 {
-  font-size:clamp(40px,9vw,78px);
-  color:white;
-  text-shadow:0 0 15px #a855f7,0 0 45px #7e22ce;
-  animation:glow 3s infinite alternate;
+  font-size: clamp(55px, 10vw, 112px);
+  letter-spacing: -7px;
+  line-height: .96;
+  font-weight: 700;
+  max-width: 900px;
 }
-.hero p {
-  max-width:560px;
-  color:var(--muted);
-  line-height:1.8;
-  margin:25px 0;
+
+.hero-description {
+  max-width: 530px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+  margin-top: 30px;
 }
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 38px;
+}
+
 .btn {
-  display:inline-block;
-  background:linear-gradient(100deg,#9333ea,#c026d3);
-  color:white;
-  padding:14px 25px;
-  border-radius:8px;
-  text-decoration:none;
-  font-weight:bold;
-  box-shadow:0 0 22px #9333ea66;
-  transition:.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 21px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+  cursor: pointer;
 }
-.btn:hover { transform:translateY(-4px); box-shadow:0 0 30px #c026d3; }
-section {
-  padding:85px 8%;
-  scroll-margin-top:80px;
+
+.btn-primary {
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 0 25px #a855f733;
 }
-.section-title {
-  text-align:center;
-  margin-bottom:15px;
-  color:#e9c5ff;
-  font-size:30px;
+
+.btn-primary:hover {
+  background: #9333ea;
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px #a855f755;
 }
-.section-desc {
-  text-align:center;
-  color:var(--muted);
-  margin:0 auto 40px;
-  line-height:1.7;
-  max-width:600px;
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--white);
+  background: rgba(255,255,255,.02);
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+
+.btn-outline:hover {
+  border-color: var(--purple);
+  background: var(--glow);
 }
-.card {
-  padding:30px 23px;
-  background:linear-gradient(145deg,#21102f,#110a1b);
-  border:1px solid #692c8d;
-  border-radius:14px;
-  transition:.3s;
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 75px;
 }
-.card:hover {
-  transform:translateY(-7px);
-  border-color:#d879ff;
-  box-shadow:0 0 24px #a855f733;
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
-.card .symbol {
-  font-size:28px;
-  margin-bottom:18px;
+
+.meta-item strong {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--white);
 }
-.card h3 {
-  color:#e9c5ff;
-  margin-bottom:12px;
+
+.meta-item span {
+  font-size: 11px;
+  color: var(--muted);
 }
-.card p {
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
+
+/* SECTION SYSTEM */
+
+.section {
+  padding: 110px 0;
 }
-.status {
-  display:inline-block;
-  margin-top:18px;
-  color:#d8b4fe;
-  background:#42185c;
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:11px;
+
+.section-label {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
 }
-.about {
-  background:linear-gradient(90deg,#160a23,#100817);
-  border-top:1px solid #43205c;
-  border-bottom:1px solid #43205c;
-  text-align:center;
+
+.section-heading {
+  font-size: clamp(35px, 5vw, 55px);
+  letter-spacing: -2px;
+  margin-top: 15px;
 }
-.about p {
-  color:var(--muted);
-  max-width:650px;
-  margin:20px auto;
-  line-height:1.9;
+
+.section-description {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 550px;
+  margin-top: 16px;
+  font-size: 14px;
 }
-.contact { text-align:center; }
-footer {
-  text-align:center;
-  padding:30px 15px;
-  border-top:1px solid #552078;
-  color:#9986aa;
-  font-size:13px;
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
 }
-footer strong { color:#d8b4fe; }
-@keyframes glow {
-  from { text-shadow:0 0 12px #9333ea; }
-  to { text-shadow:0 0 30px #c026d3,0 0 55px #9333ea; }
+
+.about-panel {
+  padding: 35px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #171126, #0d0b16);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
 }
-@media(max-width:600px) {
-  header { flex-direction:column; gap:18px; }
-  nav { justify-content:center; gap:14px; }
-  nav a { font-size:12px; }
-  section { padding:65px 6%; }
+
+.about-panel::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: var(--purple);
+  filter: blur(100px);
+  opacity: .15;
+  right: -70px;
+  bottom: -70px;
+}
+
+.panel-code {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 2.2;
+  color: #c4b5d5;
+}
+
+.code-purple {
+  color: #c084fc;
+}
+
+.code-cyan {
+  color: var(--cyan);
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.project-card {
+  position: relative;
+  padding: 30px;
+  min-height: 245px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #151020, #0c0a14);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 15px 45px #7c3aed18;
+}
+
+.project-number {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.project-icon {
+  font-size: 29px;
+  margin-top: 25px;
+}
+
+.project-card h3 {
+  font-size: 22px;
+  margin-top: 15px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+.project-tag {
+  display: inline-block;
+  margin-top: 20px;
+  color: #c084fc;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+/* EXPERTISE */
+
+.expertise {
+  background: linear-gradient(180deg, transparent, #100c1a, transparent);
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.tech-item {
+  padding: 19px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #110e1b;
+  font-size: 13px;
+  color: #ddd4eb;
+  transition: .3s;
+}
+
+.tech-item:hover {
+  border-color: var(--purple);
+  background: #1a1128;
+}
+
+.tech-item span {
+  color: var(--purple);
+  margin-right: 10px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  text-align: center;
+  padding: 65px 30px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at center, #7c3aed24, transparent 70%),
+    #100d19;
+}
+
+.contact-box h2 {
+  font-size: clamp(35px, 6vw, 60px);
+  letter-spacing: -3px;
+  margin-top: 18px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 20px auto 0;
+  max-width: 500px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer-logo {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .nav-links {
+    position: absolute;
+    display: none;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 25px 6%;
+    background: #0d0a17;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  .container {
+    width: 90%;
+  }
+
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+
+  .hero-meta {
+    gap: 20px;
+    margin-top: 55px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-panel {
+    padding: 23px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">DZIKSTAR.DEV</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#discord">Discord</a>
-    <a href="#roblox">Roblox</a>
-    <a href="#development">Dev</a>
-    <a href="#about">About</a>
-  </nav>
+<!-- NAVIGATION -->
+
+<header class="navbar">
+  <div class="container nav-inner">
+
+    <a class="logo" href="#home">DZIKSTAR<span>.</span>DEV</a>
+
+    <nav class="nav-links" id="navigation">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#projects" data-i18n="navProjects">Projects</a>
+      <a href="#expertise" data-i18n="navExpertise">Expertise</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="languageBtn" aria-label="Change language">EN</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    </div>
+
+  </div>
 </header>
 
 <main>
-<div class="hero" id="home">
-  <div class="tag">INDEPENDENT DEVELOPMENT</div>
-  <h1>BEYOND THE LIMITS.</h1>
-  <p>
-    Welcome to Dzikstar Dev.
-    Discover digital projects, Discord bots,
-    Roblox experiences and creative technology.
-  </p>
-  <a class="btn" href="#projects">EXPLORE PROJECTS</a>
-</div>
 
-<section id="projects">
-  <h2 class="section-title">OUR UNIVERSE</h2>
-  <p class="section-desc">
-    Technology, creativity and development
-    brought together in one place.
-  </p>
+<!-- HERO -->
 
-  <div class="grid">
-    <article class="card" id="discord">
-      <div class="symbol">🤖</div>
-      <h3>Discord Development</h3>
-      <p>
-        Custom bots, server utilities,
-        moderation systems and automation.
-      </p>
-      <span class="status">PROJECTS COMING SOON</span>
-    </article>
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
 
-    <article class="card" id="roblox">
-      <div class="symbol">🎮</div>
-      <h3>Roblox Studio</h3>
-      <p>
-        Game concepts, anime RPG ideas,
-        gameplay systems and experiments.
-      </p>
-      <span class="status">PROJECTS COMING SOON</span>
-    </article>
+  <div class="container hero-content">
 
-    <article class="card" id="development">
-      <div class="symbol">💻</div>
-      <h3>Programming</h3>
-      <p>
-        Websites, interfaces, experiments
-        and software development.
-      </p>
-      <span class="status">PROJECTS COMING SOON</span>
-    </article>
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      <span data-i18n="eyebrow">INDEPENDENT DIGITAL DEVELOPER</span>
+    </div>
+
+    <h1>
+      <span data-i18n="heroLine1">BUILDING THE</span><br>
+      <span class="gradient" data-i18n="heroLine2">NEXT DIGITAL</span><br>
+      <span data-i18n="heroLine3">DIMENSION.</span>
+    </h1>
+
+    <p class="hero-description" data-i18n="heroDescription">
+      Exploring the intersection of technology, creativity
+      and digital experiences. Building ideas beyond the ordinary.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">
+        <span data-i18n="explore">Explore projects</span> ↗
+      </a>
+
+      <a href="#about" class="btn btn-outline" data-i18n="discover">
+        Discover more
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <strong>01 / 03</strong>
+        <span data-i18n="metaOne">Discord Development</span>
+      </div>
+
+      <div class="meta-item">
+        <strong>02 / 03</strong>
+        <span data-i18n="metaTwo">Roblox Development</span>
+      </div>
+
+      <div class="meta-item">
+        <strong>03 / 03</strong>
+        <span data-i18n="metaThree">Digital Creation</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<section class="about" id="about">
-  <h2 class="section-title">ABOUT DZIKSTAR</h2>
-  <p>
-    Dzikstar Dev is an independent digital
-    development initiative focused on creativity,
-    technology and building new experiences.
-  </p>
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="reveal">
+      <div class="section-label">01 / ABOUT</div>
+      <h2 class="section-heading" data-i18n="aboutTitle">
+        Beyond the code.
+      </h2>
+
+      <p class="section-description" data-i18n="aboutDescription">
+        I'm an independent developer passionate about
+        technology, programming and digital experiences.
+        I believe every great project begins with an idea
+        and grows through creativity, curiosity and persistence.
+      </p>
+    </div>
+
+    <div class="about-panel reveal">
+      <div class="panel-code">
+        <span class="code-purple">const</span> developer = {<br>
+        &nbsp;&nbsp;name: <span class="code-cyan">"DZIKSTAR"</span>,<br>
+        &nbsp;&nbsp;focus: [<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"Discord"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"Roblox"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"Technology"</span><br>
+        &nbsp;&nbsp;],<br>
+        &nbsp;&nbsp;mindset: <span class="code-cyan">"Keep building"</span><br>
+        };
+      </div>
+    </div>
+
+  </div>
 </section>
 
-<section class="contact" id="contact">
-  <h2 class="section-title">GET IN TOUCH</h2>
-  <p class="section-desc">
-    Have an idea or a project?
-    This is where new possibilities begin.
-  </p>
-  <a class="btn" href="#home">BACK TO TOP ↑</a>
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="section-label">02 / SELECTED FIELDS</div>
+      <h2 class="section-heading" data-i18n="projectsTitle">
+        Digital creations.
+      </h2>
+      <p class="section-description" data-i18n="projectsDescription">
+        Areas of development, experimentation and creative exploration.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card reveal">
+        <div class="project-number">PROJECT AREA / 001</div>
+        <div class="project-icon">⌘</div>
+        <h3>Discord Development</h3>
+        <p data-i18n="discordDescription">
+          Bots, automation, community systems and
+          interactive Discord experiences.
+        </p>
+        <div class="project-tag">DISCORD / AUTOMATION / API</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-number">PROJECT AREA / 002</div>
+        <div class="project-icon">◈</div>
+        <h3>Roblox Development</h3>
+        <p data-i18n="robloxDescription">
+          Game concepts, interactive worlds and
+          anime-inspired development projects.
+        </p>
+        <div class="project-tag">ROBLOX / GAME DEVELOPMENT</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-number">PROJECT AREA / 003</div>
+        <div class="project-icon">⌘</div>
+        <h3>Web Development</h3>
+        <p data-i18n="webDescription">
+          Websites, interfaces and digital experiences
+          built with creativity and purpose.
+        </p>
+        <div class="project-tag">HTML / CSS / JAVASCRIPT</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-number">PROJECT AREA / 004</div>
+        <div class="project-icon">✳</div>
+        <h3>Creative Technology</h3>
+        <p data-i18n="creativeDescription">
+          Experimenting with ideas, visual identities
+          and innovative digital solutions.
+        </p>
+        <div class="project-tag">CREATIVITY / EXPERIMENTATION</div>
+      </article>
+
+    </div>
+  </div>
 </section>
+
+<!-- EXPERTISE -->
+
+<section class="section expertise" id="expertise">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="section-label">03 / TECHNOLOGY</div>
+      <h2 class="section-heading" data-i18n="expertiseTitle">
+        Tools & technologies.
+      </h2>
+      <p class="section-description" data-i18n="expertiseDescription">
+        Technologies and development environments connected
+        to my creative interests.
+      </p>
+    </div>
+
+    <div class="tech-grid reveal">
+      <div class="tech-item"><span>✦</span> HTML5</div>
+      <div class="tech-item"><span>✦</span> CSS3</div>
+      <div class="tech-item"><span>✦</span> JavaScript</div>
+      <div class="tech-item"><span>✦</span> Discord API</div>
+      <div class="tech-item"><span>✦</span> Roblox Studio</div>
+      <div class="tech-item"><span>✦</span> GitHub</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+
+      <div class="section-label">04 / CONTACT</div>
+
+      <h2 data-i18n="contactTitle">
+        LET'S BUILD<br>
+        <span class="gradient">SOMETHING GREAT.</span>
+      </h2>
+
+      <p data-i18n="contactDescription">
+        Have an interesting idea or a project in mind?
+        Let's turn creativity into something meaningful.
+      </p>
+
+      <a href="#projects" class="btn btn-primary" style="margin-top:30px">
+        <span data-i18n="contactButton">Explore my work</span> ↗
+      </a>
+
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  © 2026 <strong>Dzikstar Dev</strong>.
-  All rights reserved.
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container footer-inner">
+
+    <div class="footer-logo">
+      DZIKSTAR<span class="accent">.</span>DEV
+    </div>
+
+    <p>© <span id="year"></span> DZIKSTAR. <span data-i18n="rights">All rights reserved.</span></p>
+
+    <p class="mono">DESIGNED BEYOND THE ORDINARY.</p>
+
+  </div>
 </footer>
+
+<script>
+
+/* LANGUAGE SYSTEM */
+
+const translations = {
+
+  en: {
+    navHome: "Home",
+    navAbout: "About",
+    navProjects: "Projects",
+    navExpertise: "Expertise",
+    navContact: "Contact",
+
+    eyebrow: "INDEPENDENT DIGITAL DEVELOPER",
+    heroLine1: "BUILDING THE",
+    heroLine2: "NEXT DIGITAL",
+    heroLine3: "DIMENSION.",
+    heroDescription: "Exploring the intersection of technology, creativity and digital experiences. Building ideas beyond the ordinary.",
+    explore: "Explore projects",
+    discover: "Discover more",
+
+    metaOne: "Discord Development",
+    metaTwo: "Roblox Development",
+    metaThree: "Digital Creation",
+
+    aboutTitle: "Beyond the code.",
+    aboutDescription: "I'm an independent developer passionate about technology, programming and digital experiences. I believe every great project begins with an idea and grows through creativity, curiosity and persistence.",
+
+    projectsTitle: "Digital creations.",
+    projectsDescription: "Areas of development, experimentation and creative exploration.",
+    discordDescription: "Bots, automation, community systems and interactive Discord experiences.",
+    robloxDescription: "Game concepts, interactive worlds and anime-inspired development projects.",
+    webDescription: "Websites, interfaces and digital experiences built with creativity and purpose.",
+    creativeDescription: "Experimenting with ideas, visual identities and innovative digital solutions.",
+
+    expertiseTitle: "Tools & technologies.",
+    expertiseDescription: "Technologies and development environments connected to my creative interests.",
+
+    contactTitle: "LET'S BUILD<br><span class='gradient'>SOMETHING GREAT.</span>",
+    contactDescription: "Have an interesting idea or a project in mind? Let's turn creativity into something meaningful.",
+    contactButton: "Explore my work",
+
+    rights: "All rights reserved."
+  },
+
+  pt: {
+    navHome: "Início",
+    navAbout: "Sobre",
+    navProjects: "Projetos",
+    navExpertise: "Tecnologias",
+    navContact: "Contato",
+
+    eyebrow: "DESENVOLVEDOR DIGITAL INDEPENDENTE",
+    heroLine1: "CONSTRUINDO A",
+    heroLine2: "PRÓXIMA DIMENSÃO",
+    heroLine3: "DIGITAL.",
+    heroDescription: "Explorando a interseção entre tecnologia, criatividade e experiências digitais. Transformando ideias em algo extraordinário.",
+    explore: "Explorar projetos",
+    discover: "Saiba mais",
+
+    metaOne: "Desenvolvimento Discord",
+    metaTwo: "Desenvolvimento Roblox",
+    metaThree: "Criação Digital",
+
+    aboutTitle: "Além do código.",
+    aboutDescription: "Sou um desenvolvedor independente apaixonado por tecnologia, programação e experiências digitais. Acredito que todo grande projeto começa com uma ideia e cresce através da criatividade, curiosidade e persistência.",
+
+    projectsTitle: "Criações digitais.",
+    projectsDescription: "Áreas de desenvolvimento, experimentação e exploração criativa.",
+    discordDescription: "Bots, automações, sistemas para comunidades e experiências interativas no Discord.",
+    robloxDescription: "Conceitos de jogos, mundos interativos e projetos de desenvolvimento inspirados em animes.",
+    webDescription: "Sites, interfaces e experiências digitais desenvolvidas com criatividade e propósito.",
+    creativeDescription: "Experimentação de ideias, identidades visuais e soluções digitais inovadoras.",
+
+    expertiseTitle: "Ferramentas e tecnologias.",
+    expertiseDescription: "Tecnologias e ambientes de desenvolvimento relacionados aos meus interesses criativos.",
+
+    contactTitle: "VAMOS CRIAR<br><span class='gradient'>ALGO INCRÍVEL.</span>",
+    contactDescription: "Tem uma ideia interessante ou um projeto em mente? Vamos transformar criatividade em algo significativo.",
+    contactButton: "Explorar meus projetos",
+
+    rights: "Todos os direitos reservados."
+  }
+
+};
+
+let currentLanguage = "en";
+
+const languageButton = document.getElementById("languageBtn");
+
+function setLanguage(language) {
+  currentLanguage = language;
+
+  document.documentElement.lang =
+    language === "pt" ? "pt-BR" : "en";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    const translation = translations[language][key];
+
+    if (translation !== undefined) {
+      if (key === "contactTitle") {
+        element.innerHTML = translation;
+      } else {
+        element.textContent = translation;
+      }
+    }
+  });
+
+  languageButton.textContent =
+    language === "en" ? "EN" : "PT";
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "pt" : "en");
+});
+
+/* MOBILE NAVIGATION */
+
+const menuButton = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("open");
+  menuButton.textContent = isOpen ? "✕" : "☰";
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuButton.textContent = "☰";
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* REVEAL ANIMATIONS */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* INITIALIZATION */
+
+setLanguage("en");
+
+</script>
 
 </body>
 </html>
